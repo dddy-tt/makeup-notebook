@@ -1,0 +1,23 @@
+.dropzone { min-height:282px; cursor:default; }
+.dropzone:hover { transform:none; background:linear-gradient(135deg,rgba(245,198,91,.19),rgba(217,110,90,.08)); box-shadow:none; }
+.dropzone.has-image::after { content:"已选参考照"; }
+.upload-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+.camera-button,.file-button { min-height:41px; cursor:pointer; border:1px solid var(--ink); color:var(--ink); background:transparent; font:inherit; font-size:12px; transition:.18s ease; }
+.camera-button { background:var(--yellow); font-weight:700; }
+.camera-button:hover,.file-button:hover { transform:translateY(-2px); box-shadow:3px 3px 0 var(--coral); }
+.camera-button span { font-size:14px; }
+.camera-status { min-height:18px; margin:8px 0 0; color:var(--muted); font-size:11px; line-height:1.45; }
+.camera-status.error { color:var(--coral-dark); }
+.camera-dialog { width:min(620px,calc(100% - 28px)); padding:0; border:1px solid var(--ink); background:var(--paper); color:var(--ink); box-shadow:12px 13px 0 rgba(43,29,26,.25); }
+.camera-dialog::backdrop { background:rgba(43,29,26,.62); backdrop-filter:blur(3px); }
+.camera-dialog-inner { padding:22px; }
+.camera-dialog-head { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; }
+.camera-dialog-head h2 { margin-bottom:17px; font-size:27px; letter-spacing:-.04em; }
+.close-camera { display:grid; place-items:center; width:37px; height:37px; cursor:pointer; border:1px solid var(--ink); background:transparent; font:31px/1 Georgia,serif; }
+.camera-frame { position:relative; overflow:hidden; aspect-ratio:4/3; background:#281c1a; }
+.camera-frame video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
+.camera-frame p { position:absolute; left:13px; right:13px; bottom:0; margin:0; padding:12px; color:#fff9ef; background:linear-gradient(transparent,rgba(0,0,0,.75)); font-size:12px; }
+.camera-controls { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+.camera-capture { min-height:41px; padding:8px 14px; }
+.camera-dialog .fine-print { margin-bottom:0; }
+@media(max-width:760px){ .upload-actions,.camera-controls{grid-template-columns:1fr}.camera-dialog-inner{padding:16px} }

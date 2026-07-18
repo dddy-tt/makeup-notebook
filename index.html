@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="妆面研究所：一个本地照片预览与妆容教程匹配网页原型。" />
+    <title>妆面研究所 · 你的今日妆容笔记</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="camera.css" />
+    <link rel="stylesheet" href="ai.css" />
+  </head>
+  <body>
+    <div class="paper-noise" aria-hidden="true"></div>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="回到首页">
+          <span class="brand-mark">M</span>
+          <span>妆面研究所<small>MAKEUP NOTEBOOK</small></span>
+        </a>
+        <p class="header-note"><span class="status-dot"></span>仅在生成时临时发送，不保存原图</p>
+      </header>
+
+      <section class="hero" id="top">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">TODAY'S FACE, YOUR OWN RULES</p>
+          <h1>把一张自拍，<br />变成你的<span>妆容练习单。</span></h1>
+          <p class="hero-intro">先说说你想呈现的感觉，再从原平台教程中挑出值得跟练的步骤。这里给建议，不给审美判决。</p>
+          <div class="hero-stamps" aria-label="原型特点">
+            <span>本地预览</span><span>自选偏好</span><span>原视频跳转</span>
+          </div>
+        </div>
+        <div class="hero-sketch reveal delay-1" aria-hidden="true">
+          <div class="sketch-label">TODAY'S REFERENCE</div>
+          <svg viewBox="0 0 360 430" role="img" aria-label="抽象妆容线稿">
+            <path d="M105 67C69 112 67 191 82 268c11 58 45 104 98 116 53-12 87-58 98-116 15-77 13-156-23-201-39-48-111-48-150 0Z" fill="#f8e2d0" stroke="currentColor" stroke-width="3"/>
+            <path d="M123 182c18-11 40-11 56 2M181 184c18-13 40-13 57-2M139 216c10 9 25 9 36 0M189 216c10 9 25 9 36 0M179 201v47l-15 9 17 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+            <path d="M139 301c28 14 57 14 84 0-15 26-67 30-84 0Z" fill="#d86b5c" opacity=".85"/>
+            <path d="M96 168c17-18 50-29 83-22M181 146c38-6 67 6 85 24" fill="none" stroke="#d86b5c" stroke-width="9" stroke-linecap="round"/>
+            <path d="M65 83C85 26 142 16 180 30c41-15 98-3 117 53-27-18-61-26-117-16-48-10-84-3-115 16Z" fill="#37211d"/>
+            <path d="M39 300 96 277M322 300 265 277M69 341l58-8M291 341l-58-8" fill="none" stroke="#df806d" stroke-width="2" stroke-dasharray="5 6"/>
+          </svg>
+          <div class="sketch-caption">不测“颜值”<br />只整理练习方向</div>
+        </div>
+      </section>
+
+      <section class="workbench" aria-labelledby="workbench-title">
+        <div class="section-heading">
+          <p class="eyebrow">01 / MAKE A NOTE</p>
+          <h2 id="workbench-title">留下一张参考照，<em>再选择你今天想成为谁。</em></h2>
+        </div>
+
+        <div class="workbench-grid">
+          <article class="upload-card card reveal">
+            <div class="card-topline"><span>REFERENCE PHOTO</span><span>01</span></div>
+            <input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+            <div class="dropzone" id="dropzone">
+              <img id="photo-preview" alt="你上传的照片预览" hidden />
+              <span class="dropzone-art" id="dropzone-art">+</span>
+              <strong id="upload-copy">放入一张正脸照片</strong>
+              <small id="upload-hint">JPG、PNG 或 WebP · 建议自然光</small>
+            </div>
+            <div class="upload-actions">
+              <button class="camera-button" id="open-camera-button" type="button"><span>◉</span> 直接拍照</button>
+              <button class="file-button" id="choose-photo-button" type="button">从相册/文件选择</button>
+            </div>
+            <p class="camera-status" id="camera-status">相机只会在你点击“直接拍照”后请求权限。</p>
+            <p class="fine-print">照片只用于当前页预览与原型演示。刷新或关闭页面后不会被保存。</p>
+          </article>
+
+          <article class="preference-card card reveal delay-1">
+            <div class="card-topline"><span>YOUR MOODBOARD</span><span>02</span></div>
+            <fieldset>
+              <legend>今天的场合</legend>
+              <div class="choice-row" data-group="occasion">
+                <button class="choice active" type="button" data-value="通勤">通勤上学</button>
+                <button class="choice" type="button" data-value="约会">约会见人</button>
+                <button class="choice" type="button" data-value="拍照">拍照出片</button>
+                <button class="choice" type="button" data-value="面试">面试汇报</button>
+                <button class="choice" type="button" data-value="旅行">旅行出门</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>想练的重点</legend>
+              <div class="choice-row" data-group="focus">
+                <button class="choice active" type="button" data-value="全流程">全妆入门</button>
+                <button class="choice" type="button" data-value="底妆">底妆</button>
+                <button class="choice" type="button" data-value="眉毛">眉毛</button>
+                <button class="choice" type="button" data-value="眼妆">眼妆</button>
+                <button class="choice" type="button" data-value="睫毛">睫毛眼线</button>
+                <button class="choice" type="button" data-value="修容">修容</button>
+                <button class="choice" type="button" data-value="遮瑕">遮瑕</button>
+                <button class="choice" type="button" data-value="腮红唇妆">腮红唇妆</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>妆感偏好</legend>
+              <div class="choice-row" data-group="vibe">
+                <button class="choice active" type="button" data-value="自然">自然清透</button>
+                <button class="choice" type="button" data-value="温柔">温柔气色</button>
+                <button class="choice" type="button" data-value="立体">立体精致</button>
+                <button class="choice" type="button" data-value="清冷">清冷干净</button>
+                <button class="choice" type="button" data-value="甜酷">甜酷有重点</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>你的基础</legend>
+              <div class="choice-row" data-group="experience">
+                <button class="choice active" type="button" data-value="零基础">零基础</button>
+                <button class="choice" type="button" data-value="会一点">会一点</button>
+                <button class="choice" type="button" data-value="想进阶">想进阶</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>今天能练多久</legend>
+              <div class="choice-row" data-group="time">
+                <button class="choice" type="button" data-value="5分钟">5 分钟</button>
+                <button class="choice active" type="button" data-value="10分钟">10 分钟</button>
+                <button class="choice" type="button" data-value="20分钟以上">20 分钟以上</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>教程来源</legend>
+              <div class="choice-row" data-group="platform">
+                <button class="choice active" type="button" data-value="all">全平台</button>
+                <button class="choice" type="button" data-value="bilibili">哔哩哔哩</button>
+                <button class="choice" type="button" data-value="douyin">抖音</button>
+                <button class="choice" type="button" data-value="xiaohongshu">小红书精选</button>
+              </div>
+            </fieldset>
+            <fieldset class="tool-picker">
+              <legend>你手边有什么？ <small>只勾已有的，不用为了练习新买</small></legend>
+              <div class="tool-choice-grid" id="tool-choice-grid">
+                <label class="tool-choice"><input type="checkbox" value="prep" /><span>防晒/妆前</span></label>
+                <label class="tool-choice"><input type="checkbox" value="base" /><span>粉底/气垫</span></label>
+                <label class="tool-choice"><input type="checkbox" value="concealer" /><span>遮瑕</span></label>
+                <label class="tool-choice"><input type="checkbox" value="powder" /><span>散粉</span></label>
+                <label class="tool-choice"><input type="checkbox" value="brow" /><span>眉笔/眉粉</span></label>
+                <label class="tool-choice"><input type="checkbox" value="eyes" /><span>眼影/眼线</span></label>
+                <label class="tool-choice"><input type="checkbox" value="lashes" /><span>睫毛夹/睫毛膏</span></label>
+                <label class="tool-choice"><input type="checkbox" value="color" /><span>腮红/口红</span></label>
+                <label class="tool-choice"><input type="checkbox" value="sponge" /><span>海绵/刷具</span></label>
+              </div>
+              <p class="tool-picker-note" id="tool-picker-note">不确定也没关系，生成后会给你可跳过的替代方案。</p>
+            </fieldset>
+            <details class="trait-details">
+              <summary>让教程更像是给你找的 <small>可选，不会从照片猜</small></summary>
+              <p>只选你自己确认的情况，用来把检索词写得更具体；不选也能生成练习单。</p>
+              <div class="trait-groups">
+                <fieldset>
+                  <legend>眼部情况</legend>
+                  <div class="choice-row" data-group="eyeTrait">
+                    <button class="choice active" type="button" data-value="none">暂不填写</button>
+                    <button class="choice" type="button" data-value="单眼皮内双">单眼皮/内双</button>
+                    <button class="choice" type="button" data-value="肿眼泡">肿眼泡</button>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>佩戴情况</legend>
+                  <div class="choice-row" data-group="glassesTrait">
+                    <button class="choice active" type="button" data-value="none">不戴眼镜</button>
+                    <button class="choice" type="button" data-value="戴眼镜">戴框架眼镜</button>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>底妆时更常遇到</legend>
+                  <div class="choice-row" data-group="baseTrait">
+                    <button class="choice active" type="button" data-value="none">暂不填写</button>
+                    <button class="choice" type="button" data-value="易卡粉">容易卡粉</button>
+                    <button class="choice" type="button" data-value="易浮粉">容易浮粉</button>
+                    <button class="choice" type="button" data-value="妆面易暗沉">妆面易暗沉</button>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>轮廓练习目标</legend>
+                  <div class="choice-row" data-group="contourTrait">
+                    <button class="choice active" type="button" data-value="none">暂不填写</button>
+                    <button class="choice" type="button" data-value="圆脸修容">圆脸修容</button>
+                    <button class="choice" type="button" data-value="长脸修容">长脸修容</button>
+                    <button class="choice" type="button" data-value="弱化颧骨">弱化颧骨</button>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+            <label class="consent"><input id="consent" type="checkbox" /><span>我同意在点击生成时，将照片临时发送给 AI 生成本次建议；服务不保存原图。</span></label>
+            <button id="generate-button" class="primary-button" type="button" disabled>生成我的练习单 <span>↗</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="result-section" id="result" hidden aria-live="polite">
+        <div class="section-heading result-heading">
+          <p class="eyebrow">02 / YOUR PRACTICE SHEET</p>
+          <h2 id="result-title">你的妆容练习单 <em>正在整理。</em></h2>
+        </div>
+        <div class="analysis-note card">
+          <div class="analysis-badge">NOTE</div>
+          <div>
+            <h3 id="recommendation-name">轻透通勤妆</h3>
+            <p id="recommendation-copy">先做薄、匀的底妆，再把眉眼和气色做干净。把重点留在一个部位，整体会更轻松。</p>
+          </div>
+          <div class="measure-list" id="measure-list">
+            <span>建议：自然光下练习</span><span>重点：干净底妆</span><span>时长：10–15 分钟</span>
+          </div>
+        </div>
+        <section class="tool-bench card" aria-labelledby="tool-bench-title">
+          <div class="tool-bench-head"><div><p class="eyebrow">YOUR REAL-LIFE KIT</p><h3 id="tool-bench-title">今天的工具台</h3></div><span id="tool-bench-summary">先勾选手边工具</span></div>
+          <p id="tool-bench-note">不强制购买。本次只挑你已有的东西开始，缺的步骤可以先跳过。</p>
+          <div class="tool-bench-list" id="tool-bench-list"></div>
+        </section>
+        <section class="practice-path card" id="practice-path" aria-labelledby="practice-path-title">
+          <div class="practice-path-head">
+            <div>
+              <p class="eyebrow">NOW / FOLLOW ALONG</p>
+              <h3 id="practice-path-title">新手练妆路径</h3>
+              <p>不用一次做对。照着顺序完成一小步，再决定要不要继续加细节。</p>
+            </div>
+            <div class="path-actions"><button class="path-save-button" id="path-save-button" type="button">暂存本次进度 <span aria-hidden="true">↓</span></button><button class="path-restart-button" id="path-restart-button" type="button">重新开始 <span aria-hidden="true">↺</span></button></div>
+          </div>
+          <div class="practice-progress" aria-live="polite">
+            <div class="practice-progress-copy"><strong id="practice-progress-label">0 / 0 步完成</strong><span id="practice-progress-note">完成后会留在本次浏览中</span></div>
+            <div class="practice-progress-track" aria-hidden="true"><span id="practice-progress-bar"></span></div>
+          </div>
+          <ol class="practice-step-list" id="practice-step-list"></ol>
+        </section>
+        <p class="ai-status" id="ai-status"></p>
+        <div class="tutorial-heading"><span>匹配到的原视频教程</span><small>点击会在原平台打开，视频不在本站存储或播放。</small></div>
+        <div class="tutorial-grid" id="tutorial-grid"></div>
+        <section class="search-explore" aria-labelledby="search-explore-title">
+          <div class="tutorial-heading"><span id="search-explore-title">继续探索</span><small>根据你明确选择的特点、场合与重点生成检索词；结果由各平台实时提供。</small></div>
+          <div class="search-grid" id="search-grid"></div>
+          <p class="search-disclaimer">不抓取、不存储平台内容；打开后请自行判断创作者、发布时间与实际适配度。</p>
+        </section>
+      </section>
+
+      <section class="library-strip">
+        <p class="eyebrow">THE LIBRARY</p>
+        <p><strong id="library-count">12</strong> 条入门教程，先学方法，再决定买什么。</p>
+        <a href="#result">查看推荐 <span>↓</span></a>
+      </section>
+    </main>
+    <dialog class="camera-dialog" id="camera-dialog" aria-labelledby="camera-title">
+      <div class="camera-dialog-inner">
+        <div class="camera-dialog-head"><div><p class="eyebrow">CAMERA NOTE</p><h2 id="camera-title">取一张今天的正脸参考</h2></div><button class="close-camera" id="close-camera-button" type="button" aria-label="关闭相机">×</button></div>
+        <div class="camera-frame"><video id="camera-preview" autoplay muted playsinline aria-label="相机实时画面"></video><p id="camera-message">请面对自然光，保持正脸。</p></div>
+        <div class="camera-controls"><button class="file-button" id="switch-camera-button" type="button">切换前后摄像头</button><button class="primary-button camera-capture" id="capture-camera-button" type="button">拍下这张 <span>◉</span></button></div>
+        <p class="fine-print">拍照或关闭后会立即停止使用摄像头。没有相机或拒绝权限时，仍可从相册/文件选择。</p>
+      </div>
+    </dialog>
+    <footer>妆面研究所 · 非商用练习原型 · 仅在生成时临时发送照片，不保存原图</footer>
+    <script src="client.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "makeup-notebook",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "local": "node local-server.mjs",
+    "deploy": "npx vercel@latest --prod",
+    "deploy:aliyun": "npx @serverless-devs/s deploy -y",
+    "package:aliyun": "powershell -ExecutionPolicy Bypass -File ./package-aliyun.ps1"
+  }
+}

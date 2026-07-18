@@ -1,0 +1,37 @@
+edition: 3.0.0
+name: makeup-notebook-cn
+access: default
+
+# 阿里云函数计算 FC 3.0：国内手机测试入口。
+# 不填写任何真实 Key；部署时从当前终端环境变量读取。
+vars:
+  region: cn-hangzhou
+
+resources:
+  makeupNotebookCn:
+    component: fc3
+    props:
+      region: ${vars.region}
+      functionName: makeup-notebook-cn
+      description: "妆面研究所 - 国内移动网络入口"
+      runtime: nodejs20
+      code: .
+      handler: aliyun-handler.handler
+      memorySize: 512
+      timeout: 60
+      internetAccess: true
+      environmentVariables:
+        DASHSCOPE_API_KEY: ${env(DASHSCOPE_API_KEY)}
+        DASHSCOPE_BASE_URL: ${env(DASHSCOPE_BASE_URL)}
+        DASHSCOPE_MODEL: ${env(DASHSCOPE_MODEL)}
+      triggers:
+        - triggerName: httpTrigger
+          triggerType: http
+          qualifier: LATEST
+          triggerConfig:
+            authType: anonymous
+            disableURLInternet: false
+            methods:
+              - GET
+              - HEAD
+              - POST

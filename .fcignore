@@ -1,0 +1,11 @@
+.git/
+.vercel/
+.env
+.env.*
+!.env.example
+node_modules/
+task_plan.md
+findings.md
+progress.md
+DEPLOY.md
+ALIYUN_DEPLOY.md
